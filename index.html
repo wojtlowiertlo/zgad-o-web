@@ -2,7 +2,7 @@
 <html lang="pl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>ZGADOO</title>
     <meta name="description" content="ZGADOO – gry towarzyskie i quizy na telefon." />
     <!-- PWA: po „Dodaj do ekranu początkowego” w Safari aplikacja otwiera się na pełnym ekranie -->
@@ -16,8 +16,11 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <style id="expo-reset">
-      html, body { height: 100%; }
-      body { overflow: hidden; margin: 0; background: #F7F7F9; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+      /* Ekran stoi w miejscu jak w aplikacji: bez przesuwania całej strony i odbijania na iPhonie.
+         Przewijają się tylko listy wewnątrz aplikacji. */
+      html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+      body { position: fixed; inset: 0; margin: 0; background: #F7F7F9; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+      input, textarea { -webkit-user-select: text; user-select: text; }
       @media (prefers-color-scheme: dark) { body { background: #111115; } }
       #root { display: flex; height: 100%; flex: 1; }
     </style>
