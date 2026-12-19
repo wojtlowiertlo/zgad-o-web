@@ -33,9 +33,56 @@
     <!-- Ekran startowy: widać go, dopóki aplikacja się nie wczyta (React podmienia zawartość #root). -->
     <div id="root"><div class="boot"><img src="icons/icon-192.png" alt="" width="96" height="96" /><span>ZGADOO</span></div></div>
     <script>
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-      }
+      // Automatyczne aktualizacje. Aplikacja z ekranu początkowego iPhone'a zwykle nie uruchamia się od nowa,
+      // tylko wraca z tła, więc nowa wersja nie miała kiedy się wczytać. Dlatego przy każdym powrocie
+      // do aplikacji sprawdzamy plik version.json i jeśli jest nowsza wersja, przeładowujemy stronę sami.
+      // 20261219232205-a8e9541 podmienia scripts/build-pwa.sh (przy `pnpm web` zostaje i sprawdzanie jest wyłączone).
+      (function () {
+        var BUILD = '20261219232205-a8e9541';
+        var built = BUILD.indexOf('__') !== 0;
+        var hasSW = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
+        var checking = false;
+        var lastCheck = 0;
+
+        function register() {
+          return hasSW ? navigator.serviceWorker.register('sw.js').catch(function () {}) : Promise.resolve();
+        }
+
+        // Czeka na nowy service worker (max 3 s), żeby po przeładowaniu stronę podał już nowy.
+        function updateWorker() {
+          if (!hasSW) return Promise.resolve();
+          return navigator.serviceWorker.getRegistration().then(function (reg) {
+            if (!reg) return;
+            return new Promise(function (done) {
+              var timer = setTimeout(done, 3000);
+              navigator.serviceWorker.addEventListener('controllerchange', function () { clearTimeout(timer); done(); });
+              reg.update().catch(function () { clearTimeout(timer); done(); });
+            });
+          }).catch(function () {});
+        }
+
+        function check() {
+          if (!built || checking || Date.now() - lastCheck < 2000) return;
+          checking = true;
+          lastCheck = Date.now();
+          fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (!data || !data.build || data.build === BUILD) return;
+              // Zabezpieczenie przed pętlą: dla danej wersji przeładowujemy najwyżej raz.
+              var key = 'zgadoo-reload-for';
+              try { if (sessionStorage.getItem(key) === data.build) return; sessionStorage.setItem(key, data.build); } catch (e) {}
+              return updateWorker().then(function () { location.reload(); });
+            })
+            .catch(function () {})
+            .then(function () { checking = false; });
+        }
+
+        addEventListener('load', function () { register().then(check); });
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+        addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+        addEventListener('focus', check);
+      })();
     </script>
   <script src="./_expo/static/js/web/index-c1dcd4d4800f96f9046f2fd44e23d3c1.js" defer></script>
 </body>
