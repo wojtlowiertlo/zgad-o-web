@@ -1,7 +1,7 @@
 // Prosty service worker ZGADOO: zapamiętuje pliki aplikacji, żeby działała też bez internetu.
 // Strona (HTML): najpierw sieć, w razie braku sieci wersja z pamięci.
 // Pozostałe pliki (JS z hashem w nazwie, czcionki, ikony): najpierw pamięć.
-const CACHE = 'zgadoo-v2';
+const CACHE = 'zgadoo-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'manifest.webmanifest', 'icons/apple-touch-icon.png'])).then(() => self.skipWaiting()));

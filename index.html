@@ -23,16 +23,20 @@
       input, textarea { -webkit-user-select: text; user-select: text; }
       @media (prefers-color-scheme: dark) { body { background: #111115; } }
       #root { display: flex; height: 100%; flex: 1; }
+      .boot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 800 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: 3px; color: #666671; }
+      .boot img { border-radius: 22px; }
+      @media (prefers-color-scheme: dark) { .boot { color: #AFAFB8; } }
     </style>
-  </head>
+  <link rel="icon" href="/favicon.ico"/></head>
   <body>
     <noscript>Włącz JavaScript, żeby uruchomić ZGADOO.</noscript>
-    <div id="root"></div>
+    <!-- Ekran startowy: widać go, dopóki aplikacja się nie wczyta (React podmienia zawartość #root). -->
+    <div id="root"><div class="boot"><img src="icons/icon-192.png" alt="" width="96" height="96" /><span>ZGADOO</span></div></div>
     <script>
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
       }
     </script>
-  <script src="./_expo/static/js/web/index-4b4684f40faff09b08f501c07a7f8ef4.js" defer></script>
+  <script src="./_expo/static/js/web/index-c2820bb4fe1670d13adcb1e2f3711c81.js" defer></script>
 </body>
 </html>
