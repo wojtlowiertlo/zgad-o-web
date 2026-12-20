@@ -2,9 +2,9 @@
 // Strona (HTML): zawsze najpierw świeża wersja z sieci (z pominięciem pamięci przeglądarki),
 // a bez internetu wersja zapamiętana.
 // Pozostałe pliki (JS z hashem w nazwie, czcionki, ikony): najpierw pamięć, bo przy zmianie dostają nową nazwę.
-// 20261220164712-2dca981 podmienia scripts/build-pwa.sh: każda wersja ma inny plik sw.js i własną pamięć,
+// 20261220182838-fa16bbe podmienia scripts/build-pwa.sh: każda wersja ma inny plik sw.js i własną pamięć,
 // więc telefon od razu instaluje nowy service worker i kasuje stare pliki.
-const BUILD = '20261220164712-2dca981';
+const BUILD = '20261220182838-fa16bbe';
 const CACHE = 'zgadoo-' + BUILD;
 
 self.addEventListener('install', (event) => {
