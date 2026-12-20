@@ -36,9 +36,9 @@
       // Automatyczne aktualizacje. Aplikacja z ekranu początkowego iPhone'a zwykle nie uruchamia się od nowa,
       // tylko wraca z tła, więc nowa wersja nie miała kiedy się wczytać. Dlatego przy każdym powrocie
       // do aplikacji sprawdzamy plik version.json i jeśli jest nowsza wersja, przeładowujemy stronę sami.
-      // 20261220183910-2eb1bf3 podmienia scripts/build-pwa.sh (przy `pnpm web` zostaje i sprawdzanie jest wyłączone).
+      // 20261220200748-12a09b5 podmienia scripts/build-pwa.sh (przy `pnpm web` zostaje i sprawdzanie jest wyłączone).
       (function () {
-        var BUILD = '20261220183910-2eb1bf3';
+        var BUILD = '20261220200748-12a09b5';
         var built = BUILD.indexOf('__') !== 0;
         var hasSW = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost');
         var checking = false;
@@ -84,6 +84,6 @@
         addEventListener('focus', check);
       })();
     </script>
-  <script src="./_expo/static/js/web/index-e3ff10af22ff05d36038af4db5a1d62a.js" defer></script>
+  <script src="./_expo/static/js/web/index-c1147f0db364649bbe5b605394a47ca8.js" defer></script>
 </body>
 </html>
